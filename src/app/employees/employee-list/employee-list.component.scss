@@ -1,0 +1,27 @@
+.card {
+  border-radius: 16px;
+}
+
+.search {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.table-wrap {
+  overflow: auto;
+}
+
+.employee-table {
+  width: 100%;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.empty,
+.loading {
+  margin: 8px 0 0;
+  color: rgba(0, 0, 0, 0.6);
+}

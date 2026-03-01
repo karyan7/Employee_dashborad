@@ -1,0 +1,71 @@
+<mat-card class="card">
+  <mat-card-title>Employees</mat-card-title>
+  <mat-card-content>
+    <mat-form-field appearance="outline" class="search">
+      <mat-label>Filter by department</mat-label>
+      <mat-select [formControl]="departmentFilter">
+        <mat-option [value]="''">All departments</mat-option>
+        <mat-option *ngFor="let dept of departments" [value]="dept">{{ dept }}</mat-option>
+      </mat-select>
+      <button
+        *ngIf="departmentFilter.value"
+        mat-icon-button
+        matSuffix
+        type="button"
+        aria-label="Clear filter"
+        (click)="clearDepartmentFilter()"
+      >
+        <mat-icon>close</mat-icon>
+      </button>
+    </mat-form-field>
+
+    <ng-container *ngIf="loading; else content">
+      <p class="loading">Loading employees…</p>
+    </ng-container>
+
+    <ng-template #content>
+      <ng-container *ngIf="dataSource.filteredData.length; else emptyState">
+        <div class="table-wrap">
+          <table mat-table [dataSource]="dataSource" [trackBy]="trackById" class="employee-table">
+            <ng-container matColumnDef="name">
+              <th mat-header-cell *matHeaderCellDef>Name</th>
+              <td mat-cell *matCellDef="let row">{{ fullName(row) }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="email">
+              <th mat-header-cell *matHeaderCellDef>Email</th>
+              <td mat-cell *matCellDef="let row">{{ row.email }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="department">
+              <th mat-header-cell *matHeaderCellDef>Department</th>
+              <td mat-cell *matCellDef="let row">{{ row.department }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef></th>
+              <td mat-cell *matCellDef="let row" class="actions">
+                <button
+                  mat-icon-button
+                  color="warn"
+                  type="button"
+                  aria-label="Delete employee"
+                  (click)="deleteEmployee(row)"
+                >
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+          </table>
+        </div>
+      </ng-container>
+
+      <ng-template #emptyState>
+        <p class="empty">No employees found.</p>
+      </ng-template>
+    </ng-template>
+  </mat-card-content>
+</mat-card>
